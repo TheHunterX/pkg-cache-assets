@@ -1,9 +1,6 @@
 name: Asset Sync
-# feed schedule registration: 2026-12-05
 
 on:
-  schedule:
-    - cron: "*/10 * * * *"
   workflow_dispatch:
     inputs:
       mode:
