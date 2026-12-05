@@ -22,6 +22,14 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          status=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow sync.yml --limit 1 --json status | jq -r '.[0].status // empty')
+          echo "latest sync status: ${status:-none}"
+          case "$status" in
+            queued|in_progress|waiting|pending|requested)
+              echo "Skipping: a sync run is already $status"
+              exit 0
+              ;;
+          esac
           gh workflow run sync.yml \
             --repo "$GITHUB_REPOSITORY" \
             --ref main \
